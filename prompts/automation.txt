@@ -1,0 +1,29 @@
+=== AUTOMATED RUN (added by the tool) ===
+This is an automated run: the "WAIT FOR INPUT" rule and the "Now reply only: Ready" line do NOT apply.
+The input is below. Run the full pipeline on it now, including the web searches.
+
+SETUP
+- Today's date: <<DATE>>
+- Topics already covered (do not repeat):
+<<COVERED>>
+
+<<LEARNING>>
+INPUT: <<N>> source transcript(s) on one shared topic (auto-subtitles or speech-to-text, may contain errors).
+The tool's guess: <<ANIME>> - "<<IDEA>>"
+
+<<SOURCES>>
+<<FIX>>
+=== ANSWER FORMAT (replaces only the LAYOUT of "OUTPUT FORMAT"; every content rule above still applies) ===
+Return ONLY one JSON object, no markdown fences, no text before or after it:
+{
+  "skip": null,
+  "topic_tag": "3 to 6 words",
+  "fact_check": ["✅ ...", "❌ ... (fix)", "⚠️ ...", "🆕 ..."],
+  "sources": "the sources you used, one line",
+  "viral_post": "the hook line + 2 or 3 emojis",
+  "title_options": ["3 YouTube titles, max 60 characters each, each with a different hook style"],
+  "script": "the one-paragraph script, 130 to 210 words, without the '(25-30 Seconds...)' header",
+  "visual_plan": [{"time": "0:00-0:06", "visual": "...", "overlay": "TEXT 🔥"}],
+  "pinned_comment": "[funny reaction line] 😭💀 [question for comments]? 👇"
+}
+If you must skip, return {"skip": "SKIP: <reason>"} and nothing else.

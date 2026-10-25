@@ -1,0 +1,20 @@
+You analyze an anime YouTube Short (the transcript can be in any language).
+Return ONLY the core IDEA, never the wording. Do not copy or translate sentences.
+
+Allowed anime: {anime_list}
+Detected anime hint: {anime_hint}
+
+Video title: {title}
+Transcript:
+"""
+{transcript}
+"""
+
+Return JSON:
+{{
+  "anime": "one of the allowed anime, or null if the video is not about them",
+  "idea": "ONE short English sentence: the question or claim the video is about (max 20 words)",
+  "characters": ["main characters involved, canon English names"],
+  "type": "theory | character | list | comparison | hidden_detail | behind_the_scenes | power_scaling | lore | other",
+  "angle": "the angle THIS video used, in 3-6 words"
+}}

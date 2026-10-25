@@ -1,0 +1,73 @@
+# Nerd Uncovered - Shorts script tool settings
+
+my_channel: "https://www.youtube.com/@Nerd.Uncovered"
+niche: "anime"
+script_language: "English"
+
+competitors:                  # more channels can be added later in the app
+  - "https://www.youtube.com/@philippegns"
+  - "https://www.youtube.com/@Tensu023"
+  - "https://www.youtube.com/@Simouche"
+
+# Anime checklist: only checked anime are used for scripts.
+# aliases help match videos in any language (FR / EN / JP / short names)
+anime:
+  - name: "Jujutsu Kaisen"
+    enabled: true
+    aliases: ["JJK", "Jujutsu", "呪術廻戦", "Gojo", "Sukuna", "Itadori", "Yuji"]
+  - name: "One Piece"
+    enabled: true
+    aliases: ["OP", "ワンピース", "Luffy", "Zoro", "Sanji", "Nami", "Shanks", "Barbe Blanche", "Whitebeard"]
+  - name: "Black Clover"
+    enabled: true
+    aliases: ["ブラッククローバー", "Asta", "Yuno", "Noelle", "Yami"]
+  - name: "Dragon Ball"
+    enabled: true
+    aliases: ["DBZ", "DBS", "Dragon Ball Z", "Dragon Ball Super", "ドラゴンボール", "Goku", "Vegeta", "Gohan", "Freezer", "Frieza"]
+
+scripts_per_day: 5
+shorts_per_channel: 25        # how many recent Shorts to check per competitor
+request_pause_seconds: 6      # pause between YouTube requests (avoid blocks)
+blocked_retry_seconds: [30, 90]  # if YouTube blocks subtitles: wait + retry before Whisper
+
+ai:
+  reader_provider: "gemini"   # reads competitor transcripts (fast, free, many calls)
+  writer_provider: "claude_code"  # writes scripts: Claude via your Pro plan (won the Phase 4 test)
+  writer_fallback: "gemini"   # used automatically if Claude fails (e.g. Pro limit reached)
+  claude_model: "sonnet"      # "sonnet" or "opus"
+  gemini_model: "gemini-flash-latest"   # backup writer: good quality, 2-6 min per script
+  gemini_reader_model: "gemini-flash-lite-latest"  # reader: ~5 s per call
+  gemini_api_key_env: "GEMINI_API_KEY"   # keys live in .env (GEMINI_API_KEY, _2, _3...)
+
+# Real facts come from the Fandom wikis (free MediaWiki API)
+wikis:
+  "Jujutsu Kaisen": "https://jujutsu-kaisen.fandom.com"
+  "One Piece": "https://onepiece.fandom.com"
+  "Black Clover": "https://blackclover.fandom.com"
+  "Dragon Ball": "https://dragonball.fandom.com"
+
+whisper_model: "base"        # "base" = fast, "small" = more accurate but ~2x slower
+embedding_model: "paraphrase-multilingual-MiniLM-L12-v2"
+
+dedup_threshold: 0.75         # topic similarity >= this = already covered (0.80 missed real repeats)
+copy_threshold: 0.85          # one script sentence vs one source sentence > this = copied, rewrite
+
+script:
+  min_words: 130              # master prompt: 130-210 words, 25-30 s ultra fast
+  max_words: 210
+
+max_topic_age_days: 0         # skip competitor videos older than this (0 = keep all, recent ones rank higher)
+
+telegram:                     # filled from the app (⚙️ Settings): message when scripts are ready
+  token: ""
+  chat_id: ""
+
+filters:
+  skip_live_action: true      # skip topics about live-action adaptations
+  avoid_words: []             # skip topics whose idea/title contains one of these words
+
+paths:
+  database: "data/tool.db"
+  audio_tmp: "data/audio_tmp"
+  exports: "exports"
+  style_examples: "prompts/style_examples.md"
