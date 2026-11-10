@@ -9,3 +9,8 @@ baseRadius = "large"
 
 [client]
 toolbarMode = "minimal"
+
+[server]
+# Don't watch code files: it scans the AI libraries and floods the window with harmless
+# "No module named 'torchvision'" errors. After a code update, close and reopen start_app.bat.
+fileWatcherType = "none"

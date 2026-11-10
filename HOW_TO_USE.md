@@ -31,23 +31,12 @@ Every approved script (with your edits) and every reject reason **teaches Claude
 ## Every day
 
 **Automatic (recommended):** ⚙️ **Settings → 🤖 Daily automatic run → choose a time → ✅ Turn on**.
-Every day at that time, Windows refreshes the channels, writes your scripts and sends them to Telegram,
+Every day at that time, Windows refreshes the channels and writes your scripts,
 even if the app is closed. Then you only:
 1. Open the app → 📄 **Scripts** → check ⚠️ facts → **✅ Approve** or **❌ Reject**
 2. Record your Short → click **🎬 Used**
 
 **Manual:** 🏠 **Today → 🚀 Do everything now**.
-
----
-
-## Telegram (get the scripts on your phone, free)
-
-1. In Telegram, search **@BotFather** → send `/newbot` → choose a name → it gives you a **token**
-   (like `123456:ABC...`).
-2. Open your new bot and send it any message (for example "hi").
-3. In your browser, open `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates`
-   and look for `"chat":{"id": 123456789` → that number is your **chat id**.
-4. In the app: ⚙️ **Settings → 📱 Telegram** → paste the token and chat id → **💾 Save** → **📨 Send a test message**.
 
 ---
 

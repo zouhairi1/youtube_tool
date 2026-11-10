@@ -4,10 +4,24 @@ my_channel: "https://www.youtube.com/@Nerd.Uncovered"
 niche: "anime"
 script_language: "English"
 
-competitors:                  # more channels can be added later in the app
-  - "https://www.youtube.com/@philippegns"
-  - "https://www.youtube.com/@Tensu023"
-  - "https://www.youtube.com/@Simouche"
+# Competitors ranked by me: "best" topics rank x1.3, "good" x1.1, and the channel search
+# looks for channels that resemble these. More can be added in the app.
+competitors:
+  best:
+    - "https://www.youtube.com/@HzFaster"
+    - "https://www.youtube.com/@Tensu023"
+    - "https://www.youtube.com/@somioka"
+    - "https://www.youtube.com/@by.sirenz"
+    - "https://www.youtube.com/@Simouche"
+    - "https://www.youtube.com/@Illumig6778"
+    - "https://www.youtube.com/@Mangalkor"
+  good:
+    - "https://www.youtube.com/@DaataMok"
+    - "https://www.youtube.com/@Yacineovich_"
+    - "https://www.youtube.com/@lelubee"
+    - "https://www.youtube.com/@peaky_rogers"
+    - "https://www.youtube.com/@Leneoprotagoniste"
+    - "https://www.youtube.com/@philippegns"
 
 # Anime checklist: only checked anime are used for scripts.
 # aliases help match videos in any language (FR / EN / JP / short names)
@@ -58,9 +72,6 @@ script:
 
 max_topic_age_days: 0         # skip competitor videos older than this (0 = keep all, recent ones rank higher)
 
-telegram:                     # filled from the app (⚙️ Settings): message when scripts are ready
-  token: ""
-  chat_id: ""
 
 filters:
   skip_live_action: true      # skip topics about live-action adaptations

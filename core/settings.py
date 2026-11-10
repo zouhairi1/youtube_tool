@@ -26,8 +26,6 @@ EDITABLE = {
     "filters.skip_live_action": "Skip live-action topics",
     "filters.avoid_words": "Avoid topics containing these words",
     "max_topic_age_days": "Skip competitor videos older than (days, 0 = keep all)",
-    "telegram.token": "Telegram bot token",
-    "telegram.chat_id": "Telegram chat id",
 }
 
 
@@ -45,9 +43,19 @@ def seed(conn, cfg: dict):
                 (a["name"], int(a.get("enabled", True)), json.dumps(a.get("aliases", []), ensure_ascii=False),
                  cfg.get("wikis", {}).get(a["name"])),
             )
-    for url in cfg["competitors"]:
-        conn.execute("INSERT OR IGNORE INTO channels(url, is_mine) VALUES(?, 0)", (normalize_channel(url),))
+    for tier, urls in competitor_tiers(cfg).items():
+        for url in urls:
+            url = normalize_channel(url)
+            conn.execute("INSERT OR IGNORE INTO channels(url, is_mine, tier) VALUES(?, 0, ?)", (url, tier))
+            # config sets the tier once; a tier changed in the app is kept
+            conn.execute("UPDATE channels SET tier=? WHERE url=? AND (tier IS NULL OR tier='normal')", (tier, url))
     conn.commit()
+
+
+def competitor_tiers(cfg: dict) -> dict[str, list[str]]:
+    """config 'competitors' is either a plain list or {best: [...], good: [...], normal: [...]}."""
+    comp = cfg.get("competitors") or []
+    return {"normal": comp} if isinstance(comp, list) else {t: comp.get(t) or [] for t in comp}
 
 
 def apply(conn, cfg: dict) -> dict:
@@ -66,6 +74,7 @@ def apply(conn, cfg: dict) -> dict:
         *parents, leaf = key.split(".")
         target = cfg
         for p in parents:
-            target = target[p]
-        target[leaf] = json.loads(value)
+            target = target.get(p) if isinstance(target, dict) else None
+        if isinstance(target, dict):  # settings of removed features are ignored
+            target[leaf] = json.loads(value)
     return cfg

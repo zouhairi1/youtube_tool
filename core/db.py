@@ -62,6 +62,12 @@ CREATE TABLE IF NOT EXISTS scripts (
 
 # Columns added after the first version: created automatically on old databases.
 NEW_COLUMNS = {
+    "channels": {
+        "tier": "TEXT DEFAULT 'normal'",  # best / good / normal (my ranking)
+    },
+    "channel_suggestions": {
+        "similarity": "REAL",           # how much its titles look like my best/good channels
+    },
     "videos": {
         "upload_date": "TEXT",         # YYYY-MM-DD, recent videos rank higher
     },
@@ -82,8 +88,13 @@ NEW_COLUMNS = {
 
 def connect(path: str) -> sqlite3.Connection:
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(path)
+    # timeout: wait for a running refresh instead of failing with "database is locked"
+    conn = sqlite3.connect(path, timeout=60)
     conn.row_factory = sqlite3.Row
+    try:
+        conn.execute("PRAGMA journal_mode=WAL")  # pages can read while a refresh writes
+    except sqlite3.OperationalError:
+        pass
     conn.executescript(SCHEMA)
     for table, cols in NEW_COLUMNS.items():
         have = {r["name"] for r in conn.execute(f"PRAGMA table_info({table})")}

@@ -3,7 +3,6 @@ import subprocess
 import time
 
 from core.config import ROOT
-from core.notify import scripts_message, send
 from core.performance import link_published
 from core.pipeline import generate_today, scripts_made_today
 from core.youtube import upload_date
@@ -39,12 +38,7 @@ def run_daily(conn, cfg) -> list[dict]:
     refresh(conn, cfg)
     left = max(cfg["scripts_per_day"] - scripts_made_today(conn), 0)
     print(f"\nWriting {left} script(s)...")
-    done = generate_today(conn, cfg, left) if left else []
-    try:
-        send(cfg, scripts_message(done))
-    except Exception as ex:
-        print(f"Telegram failed: {ex}")
-    return done
+    return generate_today(conn, cfg, left) if left else []
 
 
 # ---------------------------------------------------------------- Windows Task Scheduler

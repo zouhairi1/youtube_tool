@@ -85,7 +85,7 @@ def ranked_topics(conn, cfg) -> list[dict]:
         medians[ch[0]] = max(statistics.median(views), 1) if views else 1
     rows = conn.execute(
         """SELECT tp.video_id, tp.anime, tp.idea, tp.type, tp.angle, tp.similar_to, tp.similarity,
-                  v.title, v.views, v.channel_url, v.upload_date, c.name AS channel
+                  v.title, v.views, v.channel_url, v.upload_date, c.name AS channel, c.tier
            FROM topics tp JOIN videos v ON v.video_id = tp.video_id
            JOIN channels c ON c.url = v.channel_url
            WHERE tp.status = 'new'"""
@@ -110,9 +110,12 @@ def ranked_topics(conn, cfg) -> list[dict]:
         d["outlier"] = round((r["views"] or 0) / medians[r["channel_url"]], 2)
         d["fit"] = round(boost.get(r["type"], 1.0), 2)
         d["fresh"] = _freshness(d["age_days"])
-        d["score"] = round(d["outlier"] * d["fit"] * d["fresh"], 2)
+        d["score"] = round(d["outlier"] * d["fit"] * d["fresh"] * TIER_BOOST.get(r["tier"], 1.0), 2)
         out.append(d)
     return sorted(out, key=lambda d: -d["score"])
+
+
+TIER_BOOST = {"best": 1.3, "good": 1.1}  # my own ranking of competitor channels
 
 
 def _age_days(upload_date: str | None) -> int | None:

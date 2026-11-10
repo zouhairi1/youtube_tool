@@ -308,8 +308,8 @@ Every script follows this structure, built for Shorts retention:
 
 ## 9d. Phase 6 + automation (2026-10-25)
 
-- 🤖 **Daily automatic run**: a Windows scheduled task (`daily_run.bat`, turned on or off in ⚙️ Settings). It refreshes the channels, writes the scripts and sends them to Telegram. It wakes the PC from sleep and catches up if the PC was off. Logs are in `data/logs/`.
-- 📱 **Telegram**: scripts + ⚠️ facts to check, sent to your phone (free bot).
+- 🤖 **Daily automatic run**: a Windows scheduled task (`daily_run.bat`, turned on or off in ⚙️ Settings). It refreshes the channels and writes the scripts. It wakes the PC from sleep and catches up if the PC was off. Logs are in `data/logs/`.
+- ~~📱 Telegram~~: removed (2026-10-31).
 - 🔎 **Channel discovery**: searches YouTube for "<anime> shorts / theory / explained" and suggests channels with Add/Ignore buttons.
 - 🆕 **Recency**: each video's upload date is saved. Topics from the last 30 days rank ×1.3, and topics older than 2 years rank ×0.6. Optional max age.
 - 🚀 **"Do everything now"** button on 🏠 Today.

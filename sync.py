@@ -31,6 +31,7 @@ def sync_channel(conn, cfg, url: str, is_mine: bool, limit: int):
             "ON CONFLICT(video_id) DO UPDATE SET views=excluded.views",
             (s["video_id"], url, s["title"], s["views"], anime),
         )
+        conn.commit()  # free the database before the slow transcript step
         if known or (not is_mine and anime is None and not _maybe_anime(s["title"])):
             continue
         t = get_transcript(s["video_id"], cfg)
