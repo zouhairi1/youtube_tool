@@ -118,7 +118,11 @@ def put_image(post: dict, name: str, slot: int | None = None) -> None:
         if cur.startswith(PLACEHOLDER):
             post["images"][i] = name
             return
-    post["images"] = (post["images"] + [name])[-4:]
+    if len(post["images"]) >= 4:
+        post["images"][-1] = name  # full: the new image replaces the last one
+    else:
+        post["images"].append(name)
+    post["layout"] = "auto"  # show the extra image (a fixed 1-image layout would hide it)
 
 
 def clear_slot(post: dict, i: int) -> None:
@@ -126,6 +130,15 @@ def clear_slot(post: dict, i: int) -> None:
     slots = post.get("slots") or []
     label = slots[i].get("search") if i < len(slots) and slots[i].get("search") else f"image {i + 1}"
     post["images"][i] = PLACEHOLDER + label
+
+
+def remove_image(post: dict, i: int) -> None:
+    """Remove the image AND its slot: the post has one image less, the layout adapts."""
+    post["images"].pop(i)
+    slots = post.get("slots") or []
+    if i < len(slots):
+        slots.pop(i)
+    post["layout"] = "auto"
 
 
 def move_image(post: dict, i: int, step: int) -> None:
@@ -247,22 +260,31 @@ def wiki_images(cfg: dict, anime: str | None, query: str, limit: int = 8) -> lis
 
 
 # ---------------------------------------------------------------- rendering
+def _short(n: int, unit: int, suffix: str, decimals: bool) -> str:
+    """X and Reddit round DOWN: 4,567 -> 4.5K (never 4.6K)."""
+    if decimals:
+        tenths = n * 10 // unit
+        return f"{tenths // 10}.{tenths % 10}".removesuffix(".0") + suffix
+    return f"{n // unit}{suffix}"
+
+
 def fmt_x(n: int) -> str:
     if n < 1000:
         return str(n)
     if n < 10_000:
-        return f"{n / 1000:.1f}".rstrip("0").rstrip(".") + "K"
+        return _short(n, 1000, "K", True)
     if n < 1_000_000:
-        return f"{n // 1000}K"
-    return f"{n / 1_000_000:.1f}".rstrip("0").rstrip(".") + "M"
+        return _short(n, 1000, "K", False)
+    return _short(n, 1_000_000, "M", True)
 
 
 def fmt_reddit(n: int) -> str:
-    return str(n) if n < 1000 else f"{n / 1000:.1f}".rstrip("0").rstrip(".") + "k"
+    return str(n) if n < 1000 else _short(n, 1000, "k", True)
 
 
 def _data_uri(data: bytes) -> str:
-    mime = "image/png" if data[:4] == b"\x89PNG" else "image/jpeg"
+    mime = ("image/png" if data[:4] == b"\x89PNG" else
+            "image/webp" if data[8:12] == b"WEBP" else "image/jpeg")
     return f"data:{mime};base64,{base64.b64encode(data).decode()}"
 
 
@@ -334,6 +356,7 @@ def _media(images: list[bytes | str], layout: str, aspect: str, texts: list[dict
 BASE_CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Anton&display=swap');
 body{margin:0;background:transparent;font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif}
+#card{box-sizing:border-box}  /* padding inside the width, so the PNG is exactly the size chosen */
 .avatar{border-radius:50%;background-size:cover;background-position:center;flex-shrink:0}
 .media{display:grid;gap:5px;overflow:hidden;position:relative;background:#000;width:100%}
 .cell{background-size:cover;background-position:center;width:100%;height:100%;position:relative}

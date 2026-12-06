@@ -719,7 +719,8 @@ def page_posts():
                     elif data := posts.image_bytes(name):
                         cols[i % 4].image(data, width="stretch")
                     if cols[i % 4].button("Remove", key=f"{k}_rm{i}", width="stretch"):
-                        post["images"].remove(name)
+                        posts.remove_image(post, i)
+                        post["_v"] += 1
                         st.rerun()
 
             src_up, src_wiki = st.tabs(["Upload", "Anime wiki"])
