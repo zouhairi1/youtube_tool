@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Environnement technique</title>
+<style>
+@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#1B1E2E;font:13px/1.5 "Segoe UI",Inter,Arial,sans-serif;background:#fff}
+.page{max-width:1000px;margin:0 auto;padding:28px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px;color:#C2334F}
+.sub{color:#5D6380;margin:0 0 14px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #D9DCEA;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#F2F3F7}
+code{background:#F2F3F7;border-radius:4px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>Environnement technique et dépendances</h1>
+<p class="sub">Nerd Uncovered Studio · application Python locale avec interface web.</p>
+
+<h2>1. Environnement de développement et de test</h2>
+<table>
+<tr><th>Élément</th><th>Valeur</th></tr>
+<tr><td>Système</td><td>Windows 11 Pro (Windows 10 compatible)</td></tr>
+<tr><td>Matériel de test</td><td>16 Go de RAM, processeur Intel avec carte graphique intégrée (pas de GPU dédié nécessaire)</td></tr>
+<tr><td>Langage</td><td>Python 3.11, dans un environnement virtuel <code>.venv</code></td></tr>
+<tr><td>Interface</td><td>Streamlit 1.66, ouverte dans le navigateur sur <code>http://localhost:8501</code></td></tr>
+<tr><td>Base de données</td><td>SQLite (fichier local <code>data/tool.db</code>)</td></tr>
+<tr><td>Outil système</td><td>FFmpeg (installé par <code>winget</code>, utilisé par Whisper)</td></tr>
+<tr><td>IA en ligne</td><td>Google Gemini API ; Claude via le CLI Claude Code (optionnel)</td></tr>
+<tr><td>IA locale</td><td>faster-whisper (modèle « base ») et Sentence-Transformers, téléchargés automatiquement au premier lancement</td></tr>
+<tr><td>Automatisation</td><td>Planificateur de tâches Windows (tâche quotidienne)</td></tr>
+<tr><td>Réseau</td><td>Connexion internet nécessaire (YouTube, APIs)</td></tr>
+<tr><td>Installation</td><td><code>setup.bat</code> (une fois), puis <code>start_app.bat</code> (à chaque utilisation)</td></tr>
+</table>
+
+<h2>2. Dépendances Python (fichier <code>requirements.txt</code>)</h2>
+<table>
+<tr><th>Bibliothèque</th><th>Version</th><th>Rôle</th></tr>
+<tr><td>streamlit</td><td>1.66.1</td><td>Interface web</td></tr>
+<tr><td>streamlit-paste-button</td><td>0.1.2</td><td>Coller une image dans les posts</td></tr>
+<tr><td>yt-dlp</td><td>2026.10.21</td><td>Lecture des chaînes YouTube (Shorts, vues, dates, audio)</td></tr>
+<tr><td>youtube-transcript-api</td><td>1.2.4</td><td>Récupération des sous-titres</td></tr>
+<tr><td>faster-whisper</td><td>1.2.1</td><td>Transcription de l'audio (quand les sous-titres sont bloqués)</td></tr>
+<tr><td>sentence-transformers</td><td>6.2.0</td><td>Détection des doublons par le sens (multilingue)</td></tr>
+<tr><td>transformers</td><td>5.20.2</td><td>Base des modèles d'embeddings</td></tr>
+<tr><td>torch</td><td>2.14.1</td><td>Calcul des modèles locaux (sur processeur)</td></tr>
+<tr><td>google-genai</td><td>2.33.0</td><td>API Google Gemini</td></tr>
+<tr><td>mwparserfromhell</td><td>0.7.2</td><td>Lecture des pages des wikis Fandom</td></tr>
+<tr><td>numpy</td><td>2.4.6</td><td>Calculs de similarité</td></tr>
+<tr><td>pandas</td><td>3.1.0</td><td>Tableaux et statistiques</td></tr>
+<tr><td>PyYAML</td><td>6.0.3</td><td>Lecture de <code>config.yaml</code></td></tr>
+<tr><td>requests</td><td>2.34.2</td><td>Appels HTTP (AniList, Fandom)</td></tr>
+</table>
+
+<h2>3. Outils externes</h2>
+<table>
+<tr><th>Outil</th><th>Installation</th><th>Rôle</th></tr>
+<tr><td>Python 3.11</td><td>automatique par <code>setup.bat</code> (winget)</td><td>Exécuter l'application</td></tr>
+<tr><td>FFmpeg</td><td>automatique par <code>setup.bat</code> (winget, Gyan.FFmpeg)</td><td>Décoder l'audio pour Whisper</td></tr>
+<tr><td>Claude Code CLI</td><td>proposé par <code>setup.bat</code> (optionnel)</td><td>Écriture des scripts avec Claude</td></tr>
+<tr><td>Navigateur web</td><td>déjà présent (Edge, Chrome…)</td><td>Afficher l'interface</td></tr>
+</table>
+</div>
+</body>
+</html>

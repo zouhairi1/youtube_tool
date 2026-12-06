@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Guide d'installation et d'utilisation</title>
+<style>
+@page{size:A4;margin:12mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#1B1E2E;font:13.5px/1.55 "Segoe UI",Inter,Arial,sans-serif;background:#fff}
+.page{max-width:900px;margin:0 auto;padding:28px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 8px;color:#C2334F}
+.sub{color:#5D6380;margin:0 0 14px}
+table{width:100%;border-collapse:collapse}
+th,td{border:1px solid #D9DCEA;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#F2F3F7}
+code{background:#F2F3F7;border-radius:4px;padding:1px 5px;font-size:12px}
+ol,ul{margin:4px 0;padding-left:22px}li{margin:3px 0}
+.box{background:#F7F8FC;border:1px solid #D9DCEA;border-radius:8px;padding:10px 14px}
+</style>
+</head>
+<body>
+<div class="page">
+<h1>README : guide d'installation et d'utilisation</h1>
+<p class="sub">Nerd Uncovered Studio · automatisation de scripts pour YouTube Shorts anime · dépôt : github.com/zouhairi1/youtube_tool</p>
+
+<h2>1. Le problème</h2>
+<p>Un créateur de Shorts anime doit chaque jour trouver des sujets nouveaux à partir de vidéos concurrentes (souvent en français),
+éviter les sujets déjà faits, vérifier les faits et écrire des scripts originaux en anglais. À la main : environ 1 heure par script.</p>
+
+<h2>2. Ce que fait l'application</h2>
+<p>Elle lit les chaînes concurrentes, transcrit les vidéos, extrait les sujets avec l'IA, écarte les doublons, classe les sujets,
+puis écrit jusqu'à 5 scripts par jour avec vérification des faits. Le créateur relit et valide. Voir le fichier <b>Architecture</b>.</p>
+
+<h2>3. Prérequis</h2>
+<ul>
+<li>Un PC Windows 10 ou 11 avec internet (8 Go de RAM minimum conseillés)</li>
+<li>Un compte Google (pour la clé Gemini gratuite)</li>
+<li>Optionnel : un compte Claude Pro, pour les meilleurs scripts</li>
+</ul>
+
+<h2>4. Installation (une seule fois, 10 à 15 minutes)</h2>
+<ol>
+<li>Sur GitHub, cliquer <b>Code → Download ZIP</b>, puis clic droit sur le ZIP → <b>Extraire tout</b>.</li>
+<li>Double-cliquer sur <code>setup.bat</code>. Si Windows affiche « Windows a protégé votre ordinateur » : <b>Informations complémentaires → Exécuter quand même</b>.</li>
+<li>Quand il demande la <b>clé Gemini</b> : ouvrir <code>aistudio.google.com/apikey</code>, cliquer <b>Create API key</b>, copier la clé, la coller dans la fenêtre noire (clic droit), puis <b>Entrée</b>.</li>
+<li>Quand il demande <b>Install Claude Code now? (y/n)</b> : taper <b>y</b> si vous avez un compte Claude (connectez-vous puis tapez <code>/exit</code>), sinon <b>n</b>.</li>
+<li>Attendre le message <b>DONE</b>.</li>
+</ol>
+
+<h2>5. Configuration</h2>
+<ul>
+<li><code>config.yaml</code> : votre chaîne (<code>my_channel</code>), les chaînes concurrentes (<code>competitors</code>, rangs best/good), les animes suivis, le nombre de scripts par jour.</li>
+<li><code>.env</code> : la clé Gemini (créé par <code>setup.bat</code>, jamais publié).</li>
+<li><code>prompts/master_prompt.md</code> : le style d'écriture et les règles du script.</li>
+<li>La plupart des réglages se changent aussi dans l'application (pages <b>Channels</b>, <b>Anime</b>, <b>Settings</b>).</li>
+</ul>
+
+<h2>6. Utilisation (workflow)</h2>
+<table>
+<tr><th>Étape</th><th>Où</th><th>Action</th></tr>
+<tr><td>1</td><td>—</td><td>Double-cliquer sur <code>start_app.bat</code> (garder la fenêtre noire ouverte). L'application s'ouvre dans le navigateur.</td></tr>
+<tr><td>2</td><td>Today</td><td><b>Refresh channels</b> : lit les chaînes et crée les sujets (la 1re fois : 1 heure ou plus).</td></tr>
+<tr><td>3</td><td>Topics</td><td>Voir les sujets classés par anime ; <b>Write</b> sur un sujet ou <b>Skip</b>.</td></tr>
+<tr><td>4</td><td>Today</td><td><b>Write N scripts</b> : écrit les scripts du jour (1 à 3 minutes chacun).</td></tr>
+<tr><td>5</td><td>Scripts</td><td>Relire, vérifier les faits ❌ / ⚠️, corriger, puis <b>Approve</b> ou <b>Reject</b> (avec la raison).</td></tr>
+<tr><td>6</td><td>Posts</td><td>Générer l'image d'intro X ou Reddit depuis le script, puis <b>Download PNG</b>.</td></tr>
+<tr><td>7</td><td>Settings</td><td>Optionnel : <b>Automatic run</b> → choisir l'heure → tout se fait seul chaque jour.</td></tr>
+</table>
+
+<h2>7. Données d'entrée et résultat attendu</h2>
+<div class="box">
+<b>Entrée :</b> les Shorts des chaînes concurrentes (toutes langues) et la liste des sujets déjà publiés.<br>
+<b>Sortie :</b> pour chaque sujet, un script en anglais de 130 à 210 mots, 3 titres, une vérification des faits avec sources,
+un plan visuel en 5 lignes et un commentaire épinglé. Exemples dans le dossier <code>exports/</code>.
+</div>
+
+<h2>8. Erreurs fréquentes et dépannage</h2>
+<table>
+<tr><th>Problème</th><th>Solution</th></tr>
+<tr><td>La page ne s'ouvre pas</td><td>Vérifier que la fenêtre noire est ouverte ; relancer <code>start_app.bat</code> ou ouvrir <code>http://localhost:8501</code>.</td></tr>
+<tr><td>La 1re collecte est très lente</td><td>Normal : YouTube bloque les sous-titres, Whisper écoute l'audio. On peut fermer et relancer : ça reprend où ça s'est arrêté.</td></tr>
+<tr><td>« No new topics »</td><td>Today → Refresh channels, ou ajouter des chaînes dans Channels.</td></tr>
+<tr><td>Claude échoue</td><td>Limite atteinte : Gemini prend le relais automatiquement.</td></tr>
+<tr><td>Un sujet est ignoré avec « SKIP »</td><td>Sujet déjà traité ou faits invérifiables : le sujet suivant est utilisé.</td></tr>
+<tr><td>Python ne s'installe pas</td><td>Installer Python 3.11 depuis python.org (cocher « Add to PATH »), puis relancer <code>setup.bat</code>.</td></tr>
+<tr><td>Mauvaise clé Gemini</td><td>Ouvrir le fichier <code>.env</code> avec le Bloc-notes et corriger la clé.</td></tr>
+</table>
+</div>
+</body>
+</html>

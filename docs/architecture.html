@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Architecture Nerd Uncovered</title>
+<style>
+@page{size:A3 landscape;margin:8mm}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{--bg:#FFFFFF;--text:#1B1E2E;--muted:#5D6380;--line:#D9DCEA;--trig:#FFE3E9;--trigb:#FF5C7A;
+  --proc:#EEF0FF;--procb:#7C8CFF;--ai:#E6F8EF;--aib:#2BB673;--ext:#FFF4DE;--extb:#E8A317;--out:#F2F3F7;--outb:#8C92AA}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 "Segoe UI",Inter,Arial,sans-serif}
+.page{width:1400px;padding:28px 32px}
+h1{margin:0 0 4px;font-size:26px}
+.sub{color:var(--muted);margin:0 0 18px}
+.legend{display:flex;gap:16px;margin-bottom:18px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:10px;padding:0 10px;position:relative}
+.col:not(:last-child):after{content:"➜";position:absolute;right:-12px;top:44%;font-size:26px;color:#9AA0B8}
+.head{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:center;margin-bottom:2px}
+.box{border:2px solid;border-radius:12px;padding:10px 12px}
+.box b{display:block;font-size:14px;margin-bottom:2px}
+.box small{color:var(--muted);display:block;font-size:12px}
+.data{font-size:11.5px;color:#3B4160;background:#F7F8FC;border:1px dashed #BFC4D9;border-radius:8px;padding:6px 8px}
+.trig{background:var(--trig);border-color:var(--trigb)}
+.proc{background:var(--proc);border-color:var(--procb)}
+.ai{background:var(--ai);border-color:var(--aib)}
+.ext{background:var(--ext);border-color:var(--extb)}
+.out{background:var(--out);border-color:var(--outb)}
+.loop{margin-top:18px;border:2px dashed var(--trigb);border-radius:12px;padding:10px 14px;background:#FFF7F9}
+.store{margin-top:12px;display:flex;gap:12px}
+.store .box{flex:1}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Architecture : Nerd Uncovered Studio</h1>
+  <p class="sub">Chaîne automatisée : déclencheur → traitement → IA → intégrations externes → résultat, avec les données échangées à chaque étape.</p>
+  <div class="legend">
+    <span><i style="background:var(--trig);border:2px solid var(--trigb)"></i>Déclencheur / humain</span>
+    <span><i style="background:var(--proc);border:2px solid var(--procb)"></i>Traitement (code Python, sans IA)</span>
+    <span><i style="background:var(--ai);border:2px solid var(--aib)"></i>IA</span>
+    <span><i style="background:var(--ext);border:2px solid var(--extb)"></i>Service externe</span>
+    <span><i style="background:var(--out);border:2px solid var(--outb)"></i>Résultat</span>
+  </div>
+
+  <div class="flow">
+    <div class="col">
+      <div class="head">1. Déclencheur</div>
+      <div class="box trig"><b>⏰ Planificateur de tâches Windows</b><small>chaque jour à l'heure choisie (daily_run.bat)</small></div>
+      <div class="box trig"><b>🖱️ Bouton dans l'interface</b><small>« Refresh channels » / « Do everything now »</small></div>
+      <div class="data">→ config.yaml : chaînes concurrentes, animes suivis, scripts par jour</div>
+    </div>
+
+    <div class="col">
+      <div class="head">2. Collecte &amp; traitement</div>
+      <div class="box ext"><b>📺 YouTube</b><small>via yt-dlp : liste des Shorts, titres, vues, dates</small></div>
+      <div class="box ext"><b>💬 Sous-titres</b><small>youtube-transcript-api</small></div>
+      <div class="box ai"><b>🎙️ Whisper (local)</b><small>si sous-titres bloqués : audio → texte (FFmpeg)</small></div>
+      <div class="data">→ transcriptions FR / EN enregistrées dans SQLite (reprise après arrêt)</div>
+    </div>
+
+    <div class="col">
+      <div class="head">3. IA : sujets</div>
+      <div class="box ai"><b>✨ Gemini flash-lite</b><small>prompts/topic_extract.txt → JSON : anime, idée, personnages, type, angle</small></div>
+      <div class="box ai"><b>🧭 Sentence-Transformers</b><small>embeddings multilingues : doublons si similarité ≥ 0,75</small></div>
+      <div class="box proc"><b>📊 Classement</b><small>score = vues ÷ médiane × fraîcheur × rang Best/Good × performance</small></div>
+      <div class="data">→ sujets classés, doublons écartés</div>
+    </div>
+
+    <div class="col">
+      <div class="head">4. IA : écriture</div>
+      <div class="box ai"><b>🤖 Claude Sonnet (CLI)</b><small>master_prompt.md + automation.txt, recherche web pour vérifier les faits</small></div>
+      <div class="box ai"><b>🔁 Gemini flash (secours)</b><small>si Claude échoue, 3 clés en rotation</small></div>
+      <div class="box proc"><b>✅ Contrôles qualité</b><small>130–210 mots, mots interdits, pas de « I », question finale, anti-copie phrase par phrase → 1 réécriture</small></div>
+      <div class="data">→ JSON : script, titres, fact check, plan visuel, commentaire épinglé (ou SKIP)</div>
+    </div>
+
+    <div class="col">
+      <div class="head">5. Résultat</div>
+      <div class="box out"><b>🗄️ SQLite + exports/</b><small>scripts enregistrés + fichiers .md par date</small></div>
+      <div class="box trig"><b>👤 Validation humaine</b><small>interface Streamlit : relire, corriger, Approuver / Refuser (raison)</small></div>
+      <div class="box ext"><b>🖼️ Post X / Reddit</b><small>Gemini + images AniList / Fandom → PNG 1080 px</small></div>
+      <div class="data">→ Short prêt à enregistrer et publier</div>
+    </div>
+  </div>
+
+  <div class="loop"><b>🔄 Boucle d'apprentissage :</b> les scripts approuvés (avec les corrections), les raisons de refus et les vues de la chaîne Nerd Uncovered sont renvoyés au prompt (bloc &lt;&lt;LEARNING&gt;&gt;) et au classement pour les exécutions suivantes.</div>
+</div>
+</body>
+</html>
