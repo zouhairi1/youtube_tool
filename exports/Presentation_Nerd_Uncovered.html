@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nerd Uncovered Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0D0F1A; --bg2:#121527; --card:#171A2B; --line:#272B44;
+  --text:#E9EBF5; --muted:#9AA0B8; --accent:#FF5C7A; --accent2:#7C8CFF;
+  --ok:#3DD68C; --warn:#F5B94A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h1,h2,h3{line-height:1.15;margin:0}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+.kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.lead{color:var(--muted);font-size:18px;max-width:720px;margin:0 0 28px}
+.auto{color:var(--accent)}
+
+/* hero */
+.hero{padding:72px 0 56px;background:
+  radial-gradient(900px 420px at 85% -10%,rgba(255,92,122,.22),transparent 60%),
+  radial-gradient(700px 380px at -10% 110%,rgba(124,140,255,.18),transparent 60%)}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,92,122,.12);color:var(--accent);
+  border:1px solid rgba(255,92,122,.35);border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin:18px 0 16px;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:19px;max-width:700px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.stat b{display:block;font-size:30px;font-weight:800}
+.stat span{color:var(--muted);font-size:14px}
+
+/* before / after */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.box.bad{border-color:rgba(255,92,122,.35)}
+.box.good{border-color:rgba(61,214,140,.4)}
+.box ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+.box li{margin:6px 0}
+.box h3 .em{font-size:22px;margin-right:6px}
+
+/* pipeline */
+.pipe{position:relative;display:grid;gap:14px;margin-top:8px}
+.pipe:before{content:"";position:absolute;left:23px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(var(--accent),var(--accent2))}
+.step{position:relative;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start}
+.num{width:48px;height:48px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;z-index:1}
+.step .box{padding:16px 18px}
+.step p{margin:0;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--accent2);background:rgba(124,140,255,.12);
+  border-radius:6px;padding:2px 8px;margin:8px 6px 0 0}
+
+/* strengths */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.strength{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.strength .ic{font-size:28px;margin-bottom:8px}
+.strength p{margin:0;color:var(--muted);font-size:15px}
+
+/* daily timeline */
+.day{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.slot b{display:block;color:var(--accent);font-size:15px;margin-bottom:4px}
+.slot span{color:var(--muted);font-size:14px}
+.slot.me{border-color:rgba(61,214,140,.45)}
+.slot.me b{color:var(--ok)}
+
+/* tech */
+.tech{display:flex;flex-wrap:wrap;gap:10px}
+.tech div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.tech small{color:var(--muted);display:block;font-size:13px}
+
+.cta{background:linear-gradient(135deg,rgba(255,92,122,.16),rgba(124,140,255,.14));border:1px solid var(--line);
+  border-radius:22px;padding:28px}
+.cta ol{margin:12px 0 0;padding-left:22px}
+.cta li{margin:6px 0}
+code{background:#0A0C16;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:14px}
+footer{color:var(--muted);text-align:center;padding:30px 0 40px;font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:820px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .duo,.grid3{grid-template-columns:1fr}
+  .day{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">⚙️ Projet d'automatisation</span>
+    <h1>Nerd Uncovered Studio :<br>l'<span class="auto">automatisation</span> de la création de YouTube Shorts anime</h1>
+    <p>Une application qui surveille les chaînes concurrentes, comprend leurs vidéos dans n'importe quelle langue,
+      trouve les meilleurs sujets et écrit chaque jour des scripts originaux en anglais, <b>automatiquement</b>.</p>
+    <div class="stats">
+      <div class="stat"><b>13</b><span>chaînes concurrentes surveillées</span></div>
+      <div class="stat"><b>320</b><span>Shorts concurrents analysés</span></div>
+      <div class="stat"><b>199</b><span>sujets extraits automatiquement</span></div>
+      <div class="stat"><b>5</b><span>scripts par jour, sans intervention</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="kicker">Le problème</div>
+    <h2>Avant l'automatisation, tout se faisait à la main</h2>
+    <p class="lead">Trouver un bon sujet et écrire un script prenait des heures par vidéo. L'application remplace ce travail
+      répétitif par une chaîne <span class="auto">automatisée</span> de bout en bout.</p>
+    <div class="duo">
+      <div class="box bad">
+        <h3><span class="em">😩</span>À la main</h3>
+        <ul>
+          <li>Regarder des dizaines de Shorts concurrents, en français et en anglais</li>
+          <li>Noter les idées et vérifier si le sujet a déjà été fait sur la chaîne</li>
+          <li>Chercher les faits (chapitres, épisodes) un par un</li>
+          <li>Écrire, relire, corriger le script</li>
+          <li>Créer l'image d'intro (post X / Reddit) dans un autre outil</li>
+        </ul>
+      </div>
+      <div class="box good">
+        <h3><span class="em">🤖</span>Avec l'automatisation</h3>
+        <ul>
+          <li>Les chaînes sont lues et transcrites automatiquement, dans toutes les langues</li>
+          <li>Les sujets déjà traités sont détectés et écartés automatiquement</li>
+          <li>Les faits sont vérifiés sur le web pendant l'écriture</li>
+          <li>Les scripts sortent prêts à relire, avec titre, plan visuel et commentaire épinglé</li>
+          <li>L'image du post est générée à partir du script, en un clic</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Le pipeline automatisé</div>
+    <h2>9 étapes, de la vidéo concurrente au script prêt à tourner</h2>
+    <p class="lead">Chaque étape s'enchaîne <span class="auto">automatiquement</span>. Si une étape s'arrête
+      (coupure, PC éteint), elle reprend là où elle s'était arrêtée, sans tout recommencer.</p>
+    <div class="pipe">
+      <div class="step"><div class="num">1</div><div class="box">
+        <h3>Collecte des Shorts</h3>
+        <p>L'application lit les derniers Shorts des 13 chaînes concurrentes et de la chaîne Nerd Uncovered,
+          avec leurs titres et leurs vues.</p>
+        <span class="chip">yt-dlp</span></div></div>
+      <div class="step"><div class="num">2</div><div class="box">
+        <h3>Transcription multilingue</h3>
+        <p>Elle récupère les sous-titres ; s'ils sont bloqués, une IA de reconnaissance vocale écoute l'audio.
+          203 des 266 transcriptions ont été faites ainsi, surtout en français.</p>
+        <span class="chip">Sous-titres YouTube</span><span class="chip">Whisper (IA vocale locale)</span></div></div>
+      <div class="step"><div class="num">3</div><div class="box">
+        <h3>Extraction des sujets</h3>
+        <p>Une IA lit chaque transcription et en tire le sujet en une phrase en anglais : l'anime, les personnages,
+          le type de sujet et l'angle utilisé par le concurrent.</p>
+        <span class="chip">Gemini</span></div></div>
+      <div class="step"><div class="num">4</div><div class="box">
+        <h3>Détection des doublons</h3>
+        <p>Chaque sujet est comparé par le sens (pas par les mots) à tout ce qui existe déjà. Les sujets déjà faits
+          sur la chaîne ou en double sont écartés : 36 l'ont déjà été automatiquement.</p>
+        <span class="chip">Embeddings multilingues</span></div></div>
+      <div class="step"><div class="num">5</div><div class="box">
+        <h3>Classement intelligent</h3>
+        <p>Les sujets sont classés selon un score : succès de la vidéo par rapport à la moyenne de sa chaîne,
+          fraîcheur, rang de la chaîne (Best / Good) et type de sujet qui marche le mieux sur Nerd Uncovered.</p>
+        <span class="chip">Score = vues × fraîcheur × rang × performance</span></div></div>
+      <div class="step"><div class="num">6</div><div class="box">
+        <h3>Écriture avec vérification des faits</h3>
+        <p>Claude écrit un script original de 25 à 30 secondes en suivant le style de la chaîne, et vérifie les faits
+          sur le web. Si un fait ne peut pas être vérifié, le sujet est refusé au lieu d'inventer.</p>
+        <span class="chip">Claude (principal)</span><span class="chip">Gemini (secours automatique)</span></div></div>
+      <div class="step"><div class="num">7</div><div class="box">
+        <h3>Contrôles qualité automatiques</h3>
+        <p>Nombre de mots, mots interdits par YouTube, pas de « je », question finale, plan visuel complet, et
+          anti-copie : aucune phrase ne doit ressembler à la vidéo d'origine. Sinon, le script est réécrit.</p>
+        <span class="chip">Anti-plagiat phrase par phrase</span></div></div>
+      <div class="step"><div class="num">8</div><div class="box">
+        <h3>Image du post X / Reddit</h3>
+        <p>À partir du script, l'application prépare l'image d'intro du Short : texte, images des personnages en un
+          clic, textes sur l'image, chiffres réalistes, export PNG en 1080 px.</p>
+        <span class="chip">AniList</span><span class="chip">Wikis Fandom</span></div></div>
+      <div class="step"><div class="num">9</div><div class="box">
+        <h3>Apprentissage continu</h3>
+        <p>Chaque script approuvé (avec les corrections) et chaque raison de refus sont réutilisés pour les scripts
+          suivants. Les vues de la chaîne influencent aussi le classement des sujets.</p>
+        <span class="chip">Boucle de feedback</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Une journée type</div>
+    <h2>L'<span class="auto">automatisation</span> travaille, l'humain valide</h2>
+    <p class="lead">Grâce au Planificateur de tâches Windows, tout le pipeline se lance seul chaque jour à l'heure choisie,
+      même si l'application est fermée. Il ne reste que la partie créative.</p>
+    <div class="day">
+      <div class="slot"><b>⏰ Heure choisie</b><span>le PC se réveille et lance la tâche</span></div>
+      <div class="slot"><b>🔄 Automatique</b><span>nouvelles vidéos lues et transcrites</span></div>
+      <div class="slot"><b>🧠 Automatique</b><span>sujets extraits, triés, classés</span></div>
+      <div class="slot"><b>✍️ Automatique</b><span>5 scripts écrits et vérifiés</span></div>
+      <div class="slot me"><b>✅ Créateur</b><span>relit, approuve ou refuse, puis tourne</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Points forts</div>
+    <h2>Pourquoi cette application est efficace</h2>
+    <p class="lead">Les points qui font la différence par rapport à un simple générateur de texte.</p>
+    <div class="grid3">
+      <div class="strength"><div class="ic">⚙️</div><h3>Automatisation de bout en bout</h3>
+        <p>De la vidéo concurrente au script final, sans copier-coller. Un seul bouton, ou aucun avec l'exécution quotidienne.</p></div>
+      <div class="strength"><div class="ic">🌍</div><h3>Multilingue</h3>
+        <p>Comprend des vidéos en français, en anglais ou dans d'autres langues, et écrit toujours en anglais.</p></div>
+      <div class="strength"><div class="ic">🧪</div><h3>Faits vérifiés</h3>
+        <p>Chaque script contient une vérification des faits (✅ ❌ ⚠️) avec les sources. Pas de fait inventé.</p></div>
+      <div class="strength"><div class="ic">🛡️</div><h3>Contenu original</h3>
+        <p>Jamais de copie : nouvel angle, nouveaux faits, et contrôle automatique anti-plagiat phrase par phrase.</p></div>
+      <div class="strength"><div class="ic">🔁</div><h3>Aucune répétition</h3>
+        <p>Un sujet déjà traité sur la chaîne n'est jamais reproposé, même s'il est formulé autrement ou dans une autre langue.</p></div>
+      <div class="strength"><div class="ic">📈</div><h3>Guidé par les données</h3>
+        <p>Les sujets sont classés selon ce qui a vraiment marché chez les concurrents et sur la chaîne.</p></div>
+      <div class="strength"><div class="ic">🧠</div><h3>Apprend du créateur</h3>
+        <p>Les scripts approuvés et les raisons de refus améliorent les scripts suivants.</p></div>
+      <div class="strength"><div class="ic">🔌</div><h3>Toujours disponible</h3>
+        <p>Si Claude atteint sa limite, Gemini prend le relais automatiquement, avec 3 clés en rotation.</p></div>
+      <div class="strength"><div class="ic">💸</div><h3>Coût quasi nul</h3>
+        <p>Outils gratuits (yt-dlp, Whisper local, Gemini gratuit, SQLite), plus un abonnement Claude existant.</p></div>
+      <div class="strength"><div class="ic">⏯️</div><h3>Reprise après arrêt</h3>
+        <p>Chaque vidéo est enregistrée dès qu'elle est lue : on peut arrêter et relancer sans perdre le travail.</p></div>
+      <div class="strength"><div class="ic">🖼️</div><h3>Visuels inclus</h3>
+        <p>Plan visuel seconde par seconde et image de post X / Reddit, prêts pour le montage.</p></div>
+      <div class="strength"><div class="ic">🖱️</div><h3>Simple à utiliser</h3>
+        <p>Interface web claire, installation en un double-clic (<code>setup.bat</code>), aucune commande à taper.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Technologies</div>
+    <h2>Ce qui fait tourner l'automatisation</h2>
+    <p class="lead">Une application Python locale, avec des services d'IA appelés seulement quand c'est utile.</p>
+    <div class="tech">
+      <div>🐍 Python 3.11<small>langage du projet</small></div>
+      <div>🖥️ Streamlit<small>interface web</small></div>
+      <div>📺 yt-dlp<small>lecture des chaînes YouTube</small></div>
+      <div>🎙️ faster-whisper + FFmpeg<small>transcription de l'audio</small></div>
+      <div>✨ Google Gemini<small>lecture des sujets, secours</small></div>
+      <div>🤖 Claude (Anthropic)<small>écriture + recherche web</small></div>
+      <div>🧭 Sentence-Transformers<small>détection des doublons par le sens</small></div>
+      <div>🗄️ SQLite<small>base de données locale</small></div>
+      <div>📚 Fandom + AniList<small>faits et images</small></div>
+      <div>🗓️ Planificateur Windows<small>exécution quotidienne</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <div class="kicker">Pour l'essayer</div>
+      <h2>Installation en 3 étapes</h2>
+      <ol>
+        <li>Télécharger le projet depuis GitHub (bouton <b>Code → Download ZIP</b>) et le décompresser.</li>
+        <li>Double-cliquer sur <code>setup.bat</code> : tout s'installe <span class="auto">automatiquement</span> (10 à 15 minutes).</li>
+        <li>Double-cliquer sur <code>start_app.bat</code> : l'application s'ouvre dans le navigateur.</li>
+      </ol>
+      <p style="color:var(--muted);margin:14px 0 0">Le guide détaillé se trouve dans le fichier <code>FOR_MY_FRIEND.md</code> du projet.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  Nerd Uncovered Studio · Automatisation de scripts pour YouTube Shorts anime ·
+  <a href="https://www.youtube.com/@Nerd.Uncovered">youtube.com/@Nerd.Uncovered</a>
+</footer>
+</body>
+</html>
